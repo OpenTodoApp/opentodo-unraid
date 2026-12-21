@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>OpenTodo-Read</Name>
+  <Repository>ghcr.io/opentodoapp/opentodoread:latest</Repository>
+  <Registry>https://github.com/OpenTodoApp/OpenTodoRead/pkgs/container/opentodoread</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/OpenTodoApp/OpenTodoRead/issues</Support>
+  <Project>https://read.open-todo.app</Project>
+  <Overview>A self-hosted reader: everything you follow, down to five articles a day, and a memory of what you keep. Feeds, sites, newsletters and podcasts, ordered by rules you can read; search by meaning built in; an AI of your choice if you want one; an API, an MCP server and a command line. For one person. The first visit asks for the setup code.</Overview>
+  <Category>News: Productivity: Tools:</Category>
+  <WebUI>http://[IP]:[PORT:8080]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/OpenTodoApp/opentodo-unraid/main/templates/opentodo-read.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/OpenTodoApp/OpenTodoRead/main/web/public/icon-512.png</Icon>
+  <ExtraParams/>
+  <PostArgs/>
+  <CPUset/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires>Nothing else. Leave Use Tailscale off: the image has no shell, so Unraid's Tailscale script cannot run in it.</Requires>
+  <Config Name="Web UI port" Target="8080" Default="8082" Mode="tcp" Description="The port the app and its API answer on." Type="Port" Display="always" Required="true" Mask="false">8082</Config>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/opentodo-read" Mode="rw" Description="Everything Read stores, with its daily backups. It must be writable for user 65532: if the container stops with permission denied in its log, run chown -R 65532:65532 /mnt/user/appdata/opentodo-read in the terminal and start it again." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/opentodo-read</Config>
+  <Config Name="Setup code" Target="OTR_SETUP_CODE" Default="" Mode="" Description="The first visit asks for it to make your account: 12 characters or more. Empty, a new one is in the container's log at each start (code=)." Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="Address" Target="OTR_PUBLIC_URL" Default="" Mode="" Description="The https address people open behind a reverse proxy, such as https://read.example.com. Leave it empty when you open Read by the server's address." Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="Feeds on my network" Target="OTR_ALLOW_PRIVATE" Default="false" Mode="" Description="true lets Read fetch feeds from your own network." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+  <Config Name="Backups" Target="OTR_BACKUPS" Default="7" Mode="" Description="How many daily backups to keep in the data folder; 0 keeps none." Type="Variable" Display="advanced" Required="false" Mask="false">7</Config>
+</Container>
