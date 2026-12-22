@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>OpenTodoFamily</Name>
+  <Repository>ghcr.io/opentodoapp/opentodofamily:latest</Repository>
+  <Registry>https://github.com/OpenTodoApp/OpenTodoFamily/pkgs/container/opentodofamily</Registry>
+  <Network>bridge</Network>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/OpenTodoApp/OpenTodoFamily/issues</Support>
+  <Project>https://github.com/OpenTodoApp/OpenTodoFamily</Project>
+  <Overview>OpenTodoFamily is for the people you live with: who does what today, a shopping list sorted by aisle that works in the store without a network, meals, and a screen for the kitchen. It needs an OpenTodo, version 1.18 or later, on this server or anywhere it can reach; everything is kept there. Open it and enter the setup code. Then give the address of your OpenTodo, as this server reaches it, and sign in with the account that owns the workspace of your home.</Overview>
+  <Category>Productivity: Tools:</Category>
+  <WebUI>http://[IP]:[PORT:8080]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/OpenTodoApp/opentodo-unraid/main/templates/opentodofamily.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/OpenTodoApp/OpenTodoFamily/main/web/public/icon-512.png</Icon>
+  <ExtraParams>--user 99:100 --read-only --cap-drop ALL --security-opt no-new-privileges</ExtraParams>
+  <Requires>OpenTodo 1.18 or later, for example from Community Applications. Leave Use Tailscale off: the image has no shell.</Requires>
+  <Config Name="Web UI port" Target="8080" Default="8419" Mode="tcp" Description="The port people open." Type="Port" Display="always" Required="true" Mask="false">8419</Config>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/opentodofamily" Mode="rw" Description="The sign-ins and the key that protects them. The home itself is in OpenTodo." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/opentodofamily</Config>
+  <Config Name="Setup code" Target="OTF_SETUP_CODE" Default="" Mode="" Description="A code of your own, of 12 characters or more, that the app asks for when you connect your home. Left empty, a new one is in the log at each start." Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="Address" Target="OTF_PUBLIC_URL" Default="" Mode="" Description="The address people open, such as https://family.example.com. Left empty, it is the one where you connect the home. Set it to move to another one, for example to https." Type="Variable" Display="always" Required="false" Mask="false"/>
+</Container>
