@@ -5,8 +5,10 @@ Unraid Community Applications templates for [OpenTodo](https://open-todo.app), t
 | Template | App |
 | --- | --- |
 | [`templates/opentodo.xml`](templates/opentodo.xml) | OpenTodo: one container, one appdata folder, no required settings |
+| [`templates/opentodofamily.xml`](templates/opentodofamily.xml) | [OpenTodoFamily](https://github.com/OpenTodoApp/OpenTodoFamily): chores, shopping and meals for the people you live with, on your OpenTodo |
+| [`templates/opentodo-read.xml`](templates/opentodo-read.xml) | [OpenTodo Read](https://github.com/OpenTodoApp/OpenTodoRead): a self-hosted reader |
 
-Install it from **Apps** in Unraid: search for **OpenTodo** and click **Install**. Without Community Applications, add it by hand from Unraid's terminal:
+Install them from **Apps** in Unraid: search for **OpenTodo**, choose the app and click **Install**. Without Community Applications, add OpenTodo by hand from Unraid's terminal:
 
 ```bash
 wget -O /boot/config/plugins/dockerMan/templates-user/my-OpenTodo.xml \
@@ -15,4 +17,4 @@ wget -O /boot/config/plugins/dockerMan/templates-user/my-OpenTodo.xml \
 
 then open **Docker → Add Container** and choose **OpenTodo** under *User templates*. The settings, permissions, https and updates are explained in [Running OpenTodo on Unraid](https://github.com/OpenTodoApp/OpenTodo/blob/main/docs/self-hosting/unraid.md).
 
-**Do not edit these files here.** They are published from [`deploy/unraid/upstream/`](https://github.com/OpenTodoApp/OpenTodo/tree/main/deploy/unraid/upstream) in the OpenTodo repository, where every change is checked against the release it names. Report problems in [OpenTodo's issues](https://github.com/OpenTodoApp/OpenTodo/issues).
+**Do not edit these files here.** They are published from [`deploy/unraid/upstream/`](https://github.com/OpenTodoApp/OpenTodo/tree/main/deploy/unraid/upstream) in the OpenTodo repository, where every change is checked against the release it names; OpenTodoFamily's from [its own repository](https://github.com/OpenTodoApp/OpenTodoFamily/tree/main/deploy/unraid), and Read's from [OpenTodoRead](https://github.com/OpenTodoApp/OpenTodoRead/tree/main/deploy/unraid). Report problems in [OpenTodo's issues](https://github.com/OpenTodoApp/OpenTodo/issues).
