@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>OpenTodo-Wall</Name>
+  <Repository>ghcr.io/opentodoapp/opentodowall:latest</Repository>
+  <Registry>https://github.com/OpenTodoApp/OpenTodoWall/pkgs/container/opentodowall</Registry>
+  <Network>bridge</Network>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/OpenTodoApp/OpenTodoWall/issues</Support>
+  <Project>https://github.com/OpenTodoApp/OpenTodoWall</Project>
+  <Overview>OpenTodo Wall is a visual board that never ends: pictures, notes, links, colours, drawings and tasks, and walls inside walls. It works without a network, remembers every step, and shares a wall with a link. Connect OpenTodo for your tasks and Read for your articles, or use it alone. Open it and make your account with the setup code.</Overview>
+  <Category>Productivity: Tools:</Category>
+  <WebUI>http://[IP]:[PORT:8080]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/OpenTodoApp/opentodo-unraid/main/templates/opentodowall.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/OpenTodoApp/OpenTodoWall/main/web/public/icon-512.png</Icon>
+  <ExtraParams>--user 99:100 --read-only --cap-drop ALL --security-opt no-new-privileges</ExtraParams>
+  <Requires>Leave Use Tailscale off: the image has no shell.</Requires>
+  <Config Name="Web UI port" Target="8080" Default="8421" Mode="tcp" Description="The port people open." Type="Port" Display="always" Required="true" Mask="false">8421</Config>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/opentodowall" Mode="rw" Description="Your walls, their pictures and the daily backups." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/opentodowall</Config>
+  <Config Name="Setup code" Target="OTW_SETUP_CODE" Default="" Mode="" Description="A code of your own, of 12 characters or more, that the app asks for when you make your account. Left empty, a new one is in the log at each start." Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="Address" Target="OTW_PUBLIC_URL" Default="" Mode="" Description="The address people open, such as https://wall.example.com. Left empty, any address of this server works. Set it on a server the internet reaches." Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="Apps on my network" Target="OTW_ALLOW_PRIVATE" Default="false" Mode="" Description="true lets Wall connect to an OpenTodo or Read on a private address, such as http://192.168.1.10:8080." Type="Variable" Display="always" Required="false" Mask="false">false</Config>
+</Container>
